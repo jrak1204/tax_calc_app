@@ -47,7 +47,10 @@ interface ReceiptStore {
 class ReceiptBook(private val store: ReceiptStore, private val rates: RateTable, private val clock: () -> Long) {
     private val receipts = store.loadAll().associateBy { it.id }.toMutableMap()
 
+    /** Starts a new receipt. A pending subtract is cancelled, and other receipts left empty are dropped. */
     fun start(): Receipt {
+        subtractArmed = false
+        receipts.values.filter { it.entries.isEmpty() }.forEach { delete(it.id) }
         val now = clock()
         val area = rates.areas.firstOrNull { it.name == store.lastRateArea } ?: rates.areas.first()
         val r = Receipt((receipts.keys.maxOrNull() ?: 0) + 1, now, now, area.name, area.standardRate, rates.groceryRate, emptyList())
@@ -64,9 +67,9 @@ class ReceiptBook(private val store: ReceiptStore, private val rates: RateTable,
 
     fun get(id: Long): Receipt? = receipts[id]
 
-    fun setRateArea(id: Long, name: String) {
+    fun setRateArea(id: Long, name: String, rememberAsLast: Boolean = true) {
         val r = receipts.getValue(id)
-        store.lastRateArea = name
+        if (rememberAsLast) store.lastRateArea = name
         if (r.rateAreaName == name) return
         val area = rates.areas.first { it.name == name }
         put(r.copy(rateAreaName = area.name, standardRate = area.standardRate, groceryRate = rates.groceryRate))

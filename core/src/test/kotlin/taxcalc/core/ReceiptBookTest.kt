@@ -172,14 +172,14 @@ class ReceiptBookTest {
 
     @Test
     fun `receipts are listed newest first`() {
-        val a = book.start()
+        val a = book.start().also { book.add(it.id, 100, TaxGroup.GROCERY) }
         val b = book.start()
         assertEquals(listOf(b.id, a.id), book.receipts().map { it.id })
     }
 
     @Test
     fun `a deleted receipt is gone, including after relaunch`() {
-        val a = book.start()
+        val a = book.start().also { book.add(it.id, 100, TaxGroup.GROCERY) }
         val b = book.start()
         book.delete(a.id)
         assertEquals(listOf(b.id), book.receipts().map { it.id })
@@ -188,8 +188,8 @@ class ReceiptBookTest {
 
     @Test
     fun `the app reopens the most recently edited receipt`() {
-        val a = book.start()
-        book.start()
+        val a = book.start().also { book.add(it.id, 100, TaxGroup.GROCERY) }
+        val b = book.start().also { book.add(it.id, 100, TaxGroup.GROCERY) }
         book.add(a.id, 100, TaxGroup.GROCERY)
         val relaunched = ReceiptBook(store, rates, FakeClock(5_000))
         assertEquals(a.id, relaunched.mostRecentlyEdited()?.id)
@@ -208,5 +208,32 @@ class ReceiptBookTest {
         relaunched.add(id, 1000, TaxGroup.STANDARD)
         assertEquals(2, relaunched.get(id)!!.entries.map { it.id }.distinct().size)
         assertEquals(149, relaunched.totals(relaunched.get(id)!!).receiptTax)
+    }
+
+    @Test
+    fun `starting a new receipt cancels a pending subtract`() {
+        book.start()
+        book.toggleSubtract()
+        val next = book.start()
+        book.add(next.id, 500, TaxGroup.GROCERY)
+        assertEquals(500, totals(next.id).grocerySubtotal)
+    }
+
+    @Test
+    fun `starting a new receipt drops other receipts that are still empty`() {
+        val kept = book.start()
+        book.add(kept.id, 100, TaxGroup.GROCERY)
+        book.start()
+        book.start()
+        val current = book.start()
+        assertEquals(listOf(current.id, kept.id), book.receipts().map { it.id })
+    }
+
+    @Test
+    fun `fixing an old receipt's rate area does not change the default for new receipts`() {
+        val old = book.start()
+        book.setRateArea(old.id, "Unincorporated Utah County", rememberAsLast = false)
+        assertEquals("Unincorporated Utah County", book.get(old.id)!!.rateAreaName)
+        assertEquals("Lehi", book.start().rateAreaName)
     }
 }
