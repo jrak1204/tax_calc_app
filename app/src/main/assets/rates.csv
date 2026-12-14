@@ -1,0 +1,392 @@
+effective,2026-10-01
+Beaver County,Beaver,01-000,635
+Beaver City,Beaver,01-002,735
+Milford,Beaver,01-008,635
+Minersville,Beaver,01-009,635
+UIPA Beaver County,Beaver,01-500,635
+UIPA Beaver City,Beaver,01-501,735
+UIPA Milford,Beaver,01-502,635
+Box Elder County,Box Elder,02-000,665
+Bear River,Box Elder,02-004,665
+Brigham,Box Elder,02-017,695
+Corinne,Box Elder,02-025,665
+Deweyville,Box Elder,02-032,665
+Elwood,Box Elder,02-035,665
+Fielding,Box Elder,02-041,665
+Garland,Box Elder,02-044,665
+Honeyville,Box Elder,02-054,665
+Howell,Box Elder,02-057,665
+Mantua,Box Elder,02-069,695
+Perry,Box Elder,02-086,695
+Plymouth,Box Elder,02-090,665
+Portage,Box Elder,02-092,665
+Snowville,Box Elder,02-100,765
+Tremonton,Box Elder,02-113,665
+Willard,Box Elder,02-120,695
+MIDA Brigham City,Box Elder,02-301,695
+UIPA Box Elder County,Box Elder,02-500,665
+UIPA Brigham City,Box Elder,02-501,695
+UIPA Garland,Box Elder,02-502,665
+UIPA Tremonton,Box Elder,02-503,665
+UIPA Willard,Box Elder,02-504,695
+Cache County,Cache,03-000,700
+Amalga,Cache,03-001,700
+Clarkston,Cache,03-014,700
+Cornish,Cache,03-017,700
+Hyde Park,Cache,03-032,725
+Hyrum,Cache,03-033,730
+Lewiston,Cache,03-036,725
+Logan,Cache,03-038,730
+Mendon,Cache,03-041,700
+Millville,Cache,03-044,725
+Newton,Cache,03-047,700
+North Logan,Cache,03-049,730
+Paradise,Cache,03-053,700
+Providence,Cache,03-056,730
+Richmond,Cache,03-059,730
+River Heights,Cache,03-060,730
+Smithfield,Cache,03-062,730
+Wellsville,Cache,03-076,700
+Trenton,Cache,03-081,700
+Nibley,Cache,03-098,730
+MIDA Logan,Cache,03-301,730
+Cache Valley Transit,Cache,03-900,725
+Carbon County,Carbon,04-000,635
+Helper,Carbon,04-016,645
+Price,Carbon,04-035,675
+Scofield,Carbon,04-040,635
+Wellington,Carbon,04-053,665
+East Carbon,Carbon,04-058,635
+MIDA Carbon County,Carbon,04-300,635
+UIPA Carbon County,Carbon,04-500,635
+UIPA Wellington,Carbon,04-501,665
+Daggett County,Daggett,05-000,765
+Dutch John,Daggett,05-002,875
+Manila,Daggett,05-006,765
+Davis County,Davis,06-000,715
+Bountiful,Davis,06-004,725
+Centerville,Davis,06-006,725
+Clearfield,Davis,06-008,725
+Fruit Heights,Davis,06-010,715
+Farmington,Davis,06-017,725
+Kaysville,Davis,06-026,725
+Layton,Davis,06-030,725
+North Salt Lake,Davis,06-035,725
+South Weber,Davis,06-045,725
+Sunset,Davis,06-048,715
+Syracuse,Davis,06-049,725
+West Point,Davis,06-056,715
+Woods Cross,Davis,06-057,725
+Clinton,Davis,06-059,725
+West Bountiful,Davis,06-061,725
+MIDA Davis County,Davis,06-300,715
+MIDA Clearfield,Davis,06-301,725
+MIDA Sunset,Davis,06-302,715
+Duchesne County,Duchesne,07-000,635
+Altamont,Duchesne,07-001,635
+Duchesne City,Duchesne,07-008,645
+Myton,Duchesne,07-017,635
+Roosevelt,Duchesne,07-019,675
+Tabiona,Duchesne,07-020,635
+UIPA Duchesne County,Duchesne,07-500,635
+UIPA Roosevelt,Duchesne,07-501,675
+Emery County,Emery,08-000,635
+Castle Dale,Emery,08-001,635
+Clawson,Emery,08-003,635
+Cleveland,Emery,08-004,635
+Elmo,Emery,08-007,635
+Emery City,Emery,08-008,635
+Ferron,Emery,08-009,635
+Green River,Emery,08-011,825
+Huntington,Emery,08-012,635
+Orangeville,Emery,08-016,635
+UIPA Emery County,Emery,08-500,635
+UIPA Green River,Emery,08-501,825
+Garfield County,Garfield,09-000,735
+Antimony,Garfield,09-001,735
+Boulder,Garfield,09-002,835
+Bryce Canyon,Garfield,09-003,855
+Cannonville,Garfield,09-004,735
+Escalante,Garfield,09-005,845
+Hatch,Garfield,09-006,845
+Henrieville,Garfield,09-008,735
+Panguitch,Garfield,09-011,835
+Tropic,Garfield,09-015,835
+Grand County,Grand,10-000,735
+Castle Valley,Grand,10-005,735
+Moab,Grand,10-011,935
+Iron County,Iron,11-000,665
+Cedar City,Iron,11-003,675
+Enoch,Iron,11-005,665
+Kanarraville,Iron,11-012,665
+Paragonah,Iron,11-018,665
+Parowan,Iron,11-019,675
+Brian Head,Iron,11-028,865
+MIDA Cedar City,Iron,11-301,675
+UIPA Iron County,Iron,11-501,665
+UIPA Cedar City,Iron,11-502,675
+UIPA Parowan,Iron,11-503,675
+UIPA Enoch,Iron,11-504,665
+Juab County,Juab,12-000,665
+Eureka,Juab,12-009,695
+Levan,Juab,12-019,665
+Mona,Juab,12-024,705
+Nephi,Juab,12-026,705
+Rocky Ridge Town,Juab,12-030,665
+Santaquin South,Juab,12-050,675
+MIDA Juab County,Juab,12-300,665
+UIPA Juab County,Juab,12-500,665
+Kane County,Kane,13-000,735
+Alton,Kane,13-001,735
+Glendale,Kane,13-002,735
+Kanab,Kane,13-004,845
+Orderville,Kane,13-007,835
+Big Water,Kane,13-010,845
+Millard County,Millard,14-000,635
+Delta,Millard,14-010,665
+Fillmore,Millard,14-014,675
+Hinckley,Millard,14-023,635
+Holden,Millard,14-024,635
+Kanosh,Millard,14-026,635
+Leamington,Millard,14-028,635
+Lynndyl,Millard,14-030,635
+Meadow,Millard,14-034,635
+Oak City,Millard,14-037,635
+Scipio,Millard,14-040,665
+MIDA Fillmore,Millard,14-301,675
+UIPA Millard County,Millard,14-500,635
+UIPA Fillmore,Millard,14-501,675
+Morgan County,Morgan,15-000,670
+Morgan City,Morgan,15-007,695
+Piute County,Piute,16-000,635
+Circleville,Piute,16-003,635
+Junction,Piute,16-005,635
+Kingston,Piute,16-006,635
+Marysvale,Piute,16-007,635
+Rich County,Rich,17-000,665
+Garden City,Rich,17-001,825
+Laketown,Rich,17-002,665
+Randolph,Rich,17-005,665
+Woodruff,Rich,17-010,665
+Salt Lake County,Salt Lake,18-000,745
+Alta,Salt Lake,18-003,905
+Brighton,Salt Lake,18-010,855
+Bluffdale,Salt Lake,18-019,745
+Cottonwood Heights,Salt Lake,18-020,745
+Draper,Salt Lake,18-039,745
+Herriman,Salt Lake,18-060,745
+Holladay,Salt Lake,18-065,745
+Midvale,Salt Lake,18-093,745
+Millcreek,Salt Lake,18-094,745
+Murray,Salt Lake,18-096,765
+Riverton,Salt Lake,18-118,745
+Salt Lake City,Salt Lake,18-122,845
+Sandy,Salt Lake,18-131,745
+South Jordan,Salt Lake,18-138,745
+South Salt Lake,Salt Lake,18-139,765
+Taylorsville,Salt Lake,18-142,745
+West Jordan,Salt Lake,18-155,745
+West Valley City,Salt Lake,18-167,745
+MIDA Salt Lake Co Data Center,Salt Lake,18-300,745
+MIDA Salt Lake City,Salt Lake,18-301,1005
+MIDA Salt Lake County,Salt Lake,18-302,745
+MIDA Herriman,Salt Lake,18-303,745
+MIDA Bluffdale,Salt Lake,18-304,745
+MIDA Draper,Salt Lake,18-305,745
+Copperton,Salt Lake,18-401,745
+Emigration Canyon,Salt Lake,18-402,745
+Kearns,Salt Lake,18-403,745
+Magna,Salt Lake,18-404,745
+White City,Salt Lake,18-405,745
+UIPA Salt Lake City,Salt Lake,18-501,845
+UIPA West Valley City,Salt Lake,18-502,745
+UIPA Magna,Salt Lake,18-503,745
+UIPA Salt Lake County,Salt Lake,18-504,745
+SLC Convention Hotel,Salt Lake,18-601,845
+Fairpark Dist,Salt Lake,18-602,845
+Point of the Mt Authority,Salt Lake,18-603,745
+Convention Centr Zone CCRZ,Salt Lake,18-604,845
+Salt Lake City HTRZ,Salt Lake,18-701,845
+Sandy HTRZ,Salt Lake,18-702,745
+South Salt Lake HTRZ,Salt Lake,18-703,765
+South Jordan HTRZ,Salt Lake,18-704,745
+Salt Lake Central HTRZ,Salt Lake,18-705,845
+San Juan County,San Juan,19-000,635
+Blanding,San Juan,19-002,675
+Bluff,San Juan,19-004,745
+Monticello,San Juan,19-009,665
+MIDA San Juan County,San Juan,19-300,635
+UIPA San Juan County,San Juan,19-500,635
+UIPA Blanding,San Juan,19-501,675
+Sanpete County,Sanpete,20-000,635
+Centerfield,Sanpete,20-004,645
+Ephraim,Sanpete,20-008,675
+Fairview,Sanpete,20-009,675
+Fayette,Sanpete,20-010,635
+Fountain Green,Sanpete,20-011,635
+Gunnison,Sanpete,20-014,675
+Manti,Sanpete,20-020,665
+Mayfield,Sanpete,20-021,645
+Moroni,Sanpete,20-023,635
+Mt. Pleasant,Sanpete,20-024,675
+Spring City,Sanpete,20-031,635
+Sterling,Sanpete,20-032,665
+Wales,Sanpete,20-033,635
+MIDA Manti,Sanpete,20-301,665
+MIDA Mt. Pleasant,Sanpete,20-302,675
+UIPA Ephraim,Sanpete,20-501,675
+UIPA Gunnison,Sanpete,20-502,675
+UIPA Manti,Sanpete,20-503,665
+Sevier County,Sevier,21-000,665
+Annabella,Sevier,21-001,665
+Aurora,Sevier,21-002,675
+Central Valley,Sevier,21-007,665
+Elsinore,Sevier,21-014,665
+Glenwood,Sevier,21-018,665
+Joseph,Sevier,21-025,665
+Koosharem,Sevier,21-029,695
+Monroe,Sevier,21-031,695
+Redmond,Sevier,21-033,675
+Richfield,Sevier,21-034,705
+Salina,Sevier,21-035,705
+Sigurd,Sevier,21-038,695
+MIDA Richfield,Sevier,21-301,705
+UIPA Richfield,Sevier,21-501,705
+UIPA Salina,Sevier,21-502,705
+Summit County,Summit,22-000,875
+Coalville,Summit,22-006,765
+Francis,Summit,22-013,765
+Henefer,Summit,22-017,765
+Kamas,Summit,22-022,765
+Oakley,Summit,22-029,765
+Park City,Summit,22-030,955
+Kimball HTRZ,Summit,22-701,905
+Snyderville Basin Tr Dist,Summit,22-900,905
+Tooele County,Tooele,23-000,660
+Erda,Tooele,23-018,690
+Erda City West,Tooele,23-020,660
+Grantsville,Tooele,23-023,700
+Lake Point,Tooele,23-031,690
+Lake Point Transit,Tooele,23-035,690
+Stockton,Tooele,23-046,760
+Tooele City,Tooele,23-048,700
+Vernon,Tooele,23-050,660
+Wendover,Tooele,23-052,660
+Rush Valley,Tooele,23-056,660
+Lincoln,Tooele,23-065,690
+Stansbury Park,Tooele,23-066,690
+MIDA Dugway Proving Grounds,Tooele,23-301,660
+MIDA Tooele City,Tooele,23-302,700
+MIDA Tooele Army Depot,Tooele,23-303,660
+UIPA Tooele County,Tooele,23-500,660
+UIPA Grantsville,Tooele,23-501,700
+Uintah County,Uintah,24-000,645
+Naples,Uintah,24-014,695
+Vernal,Uintah,24-024,695
+Ballard,Uintah,24-028,645
+Utah County,Utah,25-000,735
+Alpine,Utah,25-001,745
+American Fork,Utah,25-002,745
+Bluffdale South,Utah,25-010,735
+Cedar Fort,Utah,25-019,735
+Draper City South,Utah,25-029,735
+Eagle Mountain,Utah,25-030,745
+Fairfield,Utah,25-035,735
+Genola,Utah,25-038,735
+Goshen,Utah,25-043,735
+Lehi,Utah,25-066,745
+Lindon,Utah,25-070,745
+Mapleton,Utah,25-073,745
+Orem,Utah,25-083,745
+Payson,Utah,25-085,745
+Pleasant Grove,Utah,25-088,745
+Provo,Utah,25-090,745
+Salem,Utah,25-096,735
+Santaquin,Utah,25-097,745
+Saratoga Springs,Utah,25-098,745
+Highland,Utah,25-099,745
+Spanish Fork,Utah,25-103,745
+Spring Lake,Utah,25-105,735
+Springville,Utah,25-106,745
+Vineyard,Utah,25-117,745
+Cedar Hills,Utah,25-123,745
+Elk Ridge,Utah,25-124,735
+Woodland Hills,Utah,25-125,735
+MIDA Utah County Data Center,Utah,25-300,735
+MIDA MVP Utah County,Utah,25-301,895
+MIDA Utah County,Utah,25-302,735
+MIDA Bluffdale South,Utah,25-303,735
+MIDA Eagle Mountain,Utah,25-304,745
+MIDA Lehi,Utah,25-305,745
+MIDA American Fork,Utah,25-306,745
+MIDA Spanish Fork,Utah,25-307,745
+UIPA Cedar Fort,Utah,25-502,735
+UIPA Fairfield,Utah,25-503,735
+UIPA Spanish Fork,Utah,25-504,745
+UIPA Payson,Utah,25-505,745
+Vineyard HTRZ,Utah,25-702,745
+ULA Utah County,Utah,25-800,735
+ULA Genola,Utah,25-801,735
+ULA Lehi,Utah,25-802,745
+ULA Lindon,Utah,25-803,745
+ULA Provo,Utah,25-804,745
+ULA Vineyard,Utah,25-805,745
+Wasatch County,Wasatch,26-000,725
+Charleston,Wasatch,26-003,725
+Daniel,Wasatch,26-005,725
+Heber,Wasatch,26-008,755
+Independence,Wasatch,26-009,835
+Interlaken,Wasatch,26-010,725
+Midway,Wasatch,26-011,865
+Park City East,Wasatch,26-013,915
+Wallsburg,Wasatch,26-014,725
+Hideout,Wasatch,26-020,725
+MIDA Wasatch County,Wasatch,26-300,835
+MIDA Hideout,Wasatch,26-301,835
+MIDA MWR Hotel,Wasatch,26-302,835
+MIDA GAEC PID,Wasatch,26-303,835
+Washington County,Washington,27-000,645
+Apple Valley,Washington,27-002,645
+Enterprise,Washington,27-005,645
+Hurricane,Washington,27-008,708
+Ivins,Washington,27-010,675
+La Verkin,Washington,27-011,708
+Leeds,Washington,27-012,678
+New Harmony,Washington,27-015,645
+Rockville,Washington,27-019,678
+St George,Washington,27-020,675
+Santa Clara,Washington,27-021,675
+Springdale,Washington,27-023,838
+Toquerville,Washington,27-024,708
+Virgin,Washington,27-026,778
+Washington City,Washington,27-027,708
+Hildale,Washington,27-035,678
+MIDA St. George,Washington,27-301,675
+Wayne County,Wayne,28-000,765
+Bicknell,Wayne,28-001,795
+Hanksville,Wayne,28-005,905
+Loa,Wayne,28-007,795
+Lyman,Wayne,28-008,765
+Torrey,Wayne,28-010,905
+UIPA Wayne County,Wayne,28-500,765
+Weber County,Weber,29-000,745
+Farr West,Weber,29-012,745
+Harrisville,Weber,29-016,745
+Hooper,Weber,29-018,745
+Huntsville,Weber,29-019,845
+Marriott-Slaterville,Weber,29-022,745
+North Ogden,Weber,29-026,745
+Ogden,Weber,29-027,745
+Ogden Valley,Weber,29-028,745
+Plain City,Weber,29-030,745
+Pleasant View,Weber,29-031,745
+Riverdale,Weber,29-036,765
+Roy,Weber,29-037,745
+South Ogden,Weber,29-040,745
+Uintah,Weber,29-043,745
+Washington Terrace,Weber,29-049,745
+West Haven,Weber,29-051,745
+MIDA Riverdale,Weber,29-300,765
+MIDA Roy,Weber,29-301,745
+MIDA South Ogden,Weber,29-302,745
+UIPA Weber County,Weber,29-500,745
