@@ -325,7 +325,7 @@ fun DetailScreen(state: AppState) {
     var confirming by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize()) {
         TopBar(day(receipt.createdAt), onBack = { state.screen = Screen.RECEIPTS })
-        Row(Modifier.padding(horizontal = 16.dp)) { RateAreaChip(state, receipt, rememberAsLast = false) }
+        Row(Modifier.padding(horizontal = 16.dp)) { RateAreaChip(state, receipt, rememberAsLast = receipt.id == state.currentId) }
         LazyColumn(Modifier.weight(1f).padding(horizontal = 16.dp)) {
             items(receipt.entries, key = { it.id }) { e -> EntryRow(e, onLabel = null, onRemove = null) }
         }
@@ -348,7 +348,7 @@ fun DetailScreen(state: AppState) {
             TextButton(onClick = {
                 confirming = false
                 state.change { delete(receipt.id) }
-                if (state.currentId == receipt.id) state.currentId = state.latestId()
+                if (state.currentId == receipt.id) { state.cancelSubtract(); state.currentId = state.latestId() }
                 state.screen = Screen.RECEIPTS
             }) { Text("Delete", color = Red) }
         },

@@ -30,8 +30,20 @@ class AppState(val book: ReceiptBook, val rates: RateTable) {
 
     /** Opens a saved receipt on the entry screen. A subtract armed on another receipt is cancelled. */
     fun reopen(id: Long) {
-        if (book.subtractArmed) change { toggleSubtract() }
+        cancelSubtract()
         currentId = id
+        typed = ""
+        screen = Screen.ENTRY
+    }
+
+    fun cancelSubtract() {
+        if (book.subtractArmed) change { toggleSubtract() }
+    }
+
+    /** A fresh launch (not a rotation) starts on the entry screen with the last receipt edited. */
+    fun relaunch() {
+        cancelSubtract()
+        currentId = latestId()
         typed = ""
         screen = Screen.ENTRY
     }

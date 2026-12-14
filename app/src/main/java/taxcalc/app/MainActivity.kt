@@ -20,6 +20,7 @@ class MainActivity : ComponentActivity() {
             val book = ReceiptBook(RoomReceiptStore(applicationContext), rates) { System.currentTimeMillis() }
             AppState(book, rates)
         }.also { appState = it }
+        if (savedInstanceState == null) state.relaunch()
         setContent {
             MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
                 App(state)

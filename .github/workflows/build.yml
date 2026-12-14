@@ -3,6 +3,8 @@ name: Build
 on:
   push:
   workflow_dispatch:
+  schedule:
+    - cron: "0 15 2 * *" # monthly, so a new quarter's rates are flagged even without a push
 
 jobs:
   build:
