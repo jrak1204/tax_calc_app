@@ -1,5 +1,2 @@
-plugins {
-    // The Kotlin plugin is shared by :core (JVM) and :app (Android). The Android-only plugins are
-    // versioned in app/build.gradle.kts, so :core builds without the Android SDK or Google's Maven.
-    kotlin("jvm") version "2.0.21" apply false
-}
+// Plugins are versioned in each module: :core is plain Kotlin/JVM and builds without the Android SDK;
+// :app carries the Android plugins (and its own Kotlin plugin, so it can see the Android Gradle plugin).
