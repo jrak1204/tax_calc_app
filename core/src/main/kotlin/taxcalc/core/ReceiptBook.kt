@@ -47,22 +47,13 @@ interface ReceiptStore {
 class ReceiptBook(private val store: ReceiptStore, private val rates: RateTable, private val clock: () -> Long) {
     private val receipts = store.loadAll().associateBy { it.id }.toMutableMap()
 
-    /** Starts a new receipt. A pending subtract is cancelled, and other receipts left empty are dropped. */
+    /** Starts a new receipt. Other receipts left empty are dropped. */
     fun start(): Receipt {
-        subtractArmed = false
         receipts.values.filter { it.entries.isEmpty() }.forEach { delete(it.id) }
         val now = clock()
         val area = rates.areas.firstOrNull { it.name == store.lastRateArea } ?: rates.areas.first()
         val r = Receipt((receipts.keys.maxOrNull() ?: 0) + 1, now, now, area.name, area.standardRate, rates.groceryRate, emptyList())
         return put(r)
-    }
-
-    var subtractArmed: Boolean = false
-        private set
-
-    /** Long-press on +: arms (or cancels) subtract for the next entry only. */
-    fun toggleSubtract() {
-        subtractArmed = !subtractArmed
     }
 
     fun get(id: Long): Receipt? = receipts[id]
@@ -75,10 +66,9 @@ class ReceiptBook(private val store: ReceiptStore, private val rates: RateTable,
         put(r.copy(rateAreaName = area.name, standardRate = area.standardRate, groceryRate = rates.groceryRate))
     }
 
-    fun add(id: Long, cents: Long, group: TaxGroup, label: String = "") {
+    fun add(id: Long, cents: Long, group: TaxGroup, label: String = "", subtract: Boolean = false) {
         val r = receipts.getValue(id)
-        val entry = Entry((r.entries.maxOfOrNull { it.id } ?: 0) + 1, cents, group, label.trim(), subtractArmed)
-        subtractArmed = false
+        val entry = Entry((r.entries.maxOfOrNull { it.id } ?: 0) + 1, cents, group, label.trim(), subtract)
         put(r.copy(entries = r.entries + entry))
     }
 

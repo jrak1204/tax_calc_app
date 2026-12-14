@@ -28,21 +28,15 @@ class AppState(val book: ReceiptBook, val rates: RateTable) {
     /** The receipt to show when nothing else is open: the last one edited, or a fresh one. */
     fun latestId(): Long = (book.mostRecentlyEdited() ?: book.start()).id
 
-    /** Opens a saved receipt on the entry screen. A subtract armed on another receipt is cancelled. */
+    /** Opens a saved receipt on the entry screen. */
     fun reopen(id: Long) {
-        cancelSubtract()
         currentId = id
         typed = ""
         screen = Screen.ENTRY
     }
 
-    fun cancelSubtract() {
-        if (book.subtractArmed) change { toggleSubtract() }
-    }
-
     /** A fresh launch (not a rotation) starts on the entry screen with the last receipt edited. */
     fun relaunch() {
-        cancelSubtract()
         currentId = latestId()
         typed = ""
         screen = Screen.ENTRY
@@ -66,9 +60,9 @@ class AppState(val book: ReceiptBook, val rates: RateTable) {
         }
     }
 
-    fun addTyped() {
+    fun addTyped(subtract: Boolean = false) {
         val cents = typedCents() ?: return
-        change { add(currentId, cents, group) }
+        change { add(currentId, cents, group, subtract = subtract) }
         typed = ""
     }
 

@@ -1,10 +1,8 @@
 package taxcalc.app
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -209,7 +207,6 @@ private fun LabelDialog(state: AppState, receiptId: Long, entry: Entry, onDone: 
     )
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun EntryScreen(state: AppState) {
     val receipt = state.book.get(state.currentId) ?: return
@@ -235,13 +232,10 @@ fun EntryScreen(state: AppState) {
         }
         HorizontalDivider()
         TotalsBlock(state, receipt)
-        val minus = state.book.subtractArmed
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalAlignment = Alignment.End) {
-            Text(if (minus) "Subtracting next entry" else "Adding", fontSize = 13.sp,
-                color = if (minus) Red else MaterialTheme.colorScheme.onSurfaceVariant)
-            Text((if (minus) "−$" else "$") + state.typed.ifEmpty { "0" }, fontSize = 38.sp,
-                fontWeight = FontWeight.SemiBold, color = if (minus) Red else Color.Unspecified)
-        }
+        Text(
+            "$" + state.typed.ifEmpty { "0" }, fontSize = 38.sp, fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.End, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        )
         Row(Modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             for (g in TaxGroup.entries) GroupButton(g, state, Modifier.weight(1f))
         }
@@ -253,19 +247,22 @@ fun EntryScreen(state: AppState) {
                     }
                 }
             }
-            Box(
-                Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(14.dp))
-                    .background(if (minus) Red else Orange)
-                    .combinedClickable(
-                        onClick = { state.addTyped() },
-                        onLongClick = { state.change { toggleSubtract() } },
-                        onClickLabel = "Add", onLongClickLabel = "Subtract next entry",
-                    ),
-                contentAlignment = Alignment.Center,
-            ) { Text(if (minus) "−" else "+", color = Color.White, fontSize = 34.sp, fontWeight = FontWeight.SemiBold) }
+            Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                ActionKey("+", Orange, "Add", Modifier.weight(1f)) { state.addTyped() }
+                ActionKey("−", Red, "Subtract", Modifier.weight(1f)) { state.addTyped(subtract = true) }
+            }
         }
     }
     labelling?.let { LabelDialog(state, receipt.id, it) { labelling = null } }
+}
+
+@Composable
+private fun ActionKey(symbol: String, color: Color, description: String, modifier: Modifier, onClick: () -> Unit) {
+    Box(
+        modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(color)
+            .clickable(onClickLabel = description, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { Text(symbol, color = Color.White, fontSize = 34.sp, fontWeight = FontWeight.SemiBold) }
 }
 
 @Composable
@@ -348,7 +345,7 @@ fun DetailScreen(state: AppState) {
             TextButton(onClick = {
                 confirming = false
                 state.change { delete(receipt.id) }
-                if (state.currentId == receipt.id) { state.cancelSubtract(); state.currentId = state.latestId() }
+                if (state.currentId == receipt.id) state.currentId = state.latestId()
                 state.screen = Screen.RECEIPTS
             }) { Text("Delete", color = Red) }
         },

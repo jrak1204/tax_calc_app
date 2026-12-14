@@ -54,8 +54,7 @@ class ReceiptBookTest {
     fun `a subtracted entry lowers its group's subtotal and tax`() {
         val id = lehiReceipt()
         book.add(id, 1000, TaxGroup.STANDARD)
-        book.toggleSubtract()
-        book.add(id, 200, TaxGroup.STANDARD)
+        book.add(id, 200, TaxGroup.STANDARD, subtract = true)
         val t = totals(id)
         assertEquals(800, t.standardSubtotal)
         assertEquals(60, t.receiptTax) // 59.6 cents
@@ -63,30 +62,9 @@ class ReceiptBookTest {
     }
 
     @Test
-    fun `subtract applies to one entry, then adding resumes`() {
-        val id = lehiReceipt()
-        book.toggleSubtract()
-        assertEquals(true, book.subtractArmed)
-        book.add(id, 200, TaxGroup.GROCERY)
-        assertEquals(false, book.subtractArmed)
-        book.add(id, 500, TaxGroup.GROCERY)
-        assertEquals(300, totals(id).grocerySubtotal)
-    }
-
-    @Test
-    fun `a second long-press cancels subtract before anything is added`() {
-        val id = lehiReceipt()
-        book.toggleSubtract()
-        book.toggleSubtract()
-        book.add(id, 500, TaxGroup.GROCERY)
-        assertEquals(500, totals(id).grocerySubtotal)
-    }
-
-    @Test
     fun `a receipt that is all subtraction rounds its negative tax away from zero`() {
         val id = lehiReceipt()
-        book.toggleSubtract()
-        book.add(id, 1000, TaxGroup.STANDARD)
+        book.add(id, 1000, TaxGroup.STANDARD, subtract = true)
         assertEquals(-75, totals(id).receiptTax) // -74.5 cents
         assertEquals(-1075, totals(id).total)
     }
@@ -211,15 +189,6 @@ class ReceiptBookTest {
     }
 
     @Test
-    fun `starting a new receipt cancels a pending subtract`() {
-        book.start()
-        book.toggleSubtract()
-        val next = book.start()
-        book.add(next.id, 500, TaxGroup.GROCERY)
-        assertEquals(500, totals(next.id).grocerySubtotal)
-    }
-
-    @Test
     fun `starting a new receipt drops other receipts that are still empty`() {
         val kept = book.start()
         book.add(kept.id, 100, TaxGroup.GROCERY)
@@ -235,5 +204,15 @@ class ReceiptBookTest {
         book.setRateArea(old.id, "Unincorporated Utah County", rememberAsLast = false)
         assertEquals("Unincorporated Utah County", book.get(old.id)!!.rateAreaName)
         assertEquals("Lehi", book.start().rateAreaName)
+    }
+
+    @Test
+    fun `an entry can be added as a subtraction directly`() {
+        val id = lehiReceipt()
+        book.add(id, 1000, TaxGroup.STANDARD)
+        book.add(id, 200, TaxGroup.STANDARD, subtract = true)
+        book.add(id, 100, TaxGroup.STANDARD)
+        assertEquals(900, totals(id).standardSubtotal)
+        assertEquals(listOf(false, true, false), book.get(id)!!.entries.map { it.subtract })
     }
 }
