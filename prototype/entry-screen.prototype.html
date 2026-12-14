@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entry screen prototype</title>
+<meta name="claude:search" content="A throwaway clickable prototype of a receipt tax calculator's entry screen, shown in three different layouts you switch between with a bar at the bottom. You type amounts on a keypad, tag each as Standard or Grocery, long-press the plus key to subtract once, and watch the itemized list, tax and total update. It looks like a phone app mock-up.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#4fb3e8,#0b1726);--ph:light-dark(#fff,#13243a);--ink:light-dark(#10223a,#e8f1fa);--mut:light-dark(#5a6b80,#9fb3c8);--line:light-dark(#e3e9f0,#24384f);--key:light-dark(#eef4fa,#1c3049);--acc:#ff7a1a;--std:#1f7ac4;--gro:#2f9e5b;--neg:#d23b3b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;padding:16px 12px 96px}
+h1{font:600 clamp(24px,5vw,34px)/1.1 Outfit,sans-serif;margin:0 auto 4px;max-width:420px;color:light-dark(#10223a,#fff)}
+.sub{max-width:420px;margin:0 auto 14px;font-size:14px;color:light-dark(#10223a,#cfe0f0)}
+.phone{max-width:400px;margin:0 auto;background:var(--ph);border-radius:28px;box-shadow:0 18px 50px #0003;overflow:hidden;display:flex;flex-direction:column;height:min(780px,calc(100vh - 150px));min-height:600px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.bar b{font:600 18px Outfit,sans-serif}
+.area{border:1px solid var(--line);background:var(--key);color:var(--ink);border-radius:20px;padding:6px 12px;font:500 14px Inter;min-height:36px}
+.tape{flex:1;overflow-y:auto;padding:6px 16px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row .lb{flex:1;color:var(--mut);font-size:14px;cursor:pointer}
+.row .lb.has{color:var(--ink)}
+.row input{flex:1;font:16px Inter;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--ph);color:var(--ink)}
+.amt{font:600 17px Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.neg{color:var(--neg)}
+.tag{font:600 12px Inter;padding:2px 8px;border-radius:10px;color:#fff}
+.tag.S{background:var(--std)}.tag.G{background:var(--gro)}
+.x{border:0;background:none;color:var(--mut);font-size:18px;width:32px;height:32px;cursor:pointer}
+.empty{color:var(--mut);text-align:center;padding:30px 10px;font-size:14px}
+.tot{padding:10px 16px;border-top:1px solid var(--line);font-size:14px;display:grid;grid-template-columns:1fr auto;gap:2px 12px}
+.tot .g{font:700 22px Outfit,sans-serif;padding-top:4px}
+.disp{padding:8px 16px;text-align:right;font:600 38px Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.disp small{display:block;font:500 13px Inter;color:var(--mut)}
+.disp.m{color:var(--neg)}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 12px 14px}
+.keys button,.big{border:0;border-radius:14px;background:var(--key);color:var(--ink);font:600 22px Outfit,sans-serif;min-height:52px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.keys button:active,.big:active{filter:brightness(.92)}
+.seg{display:flex;gap:6px;padding:0 12px}
+.seg button{flex:1;border:2px solid var(--line);background:var(--ph);color:var(--ink);border-radius:12px;min-height:44px;font:600 15px Inter;cursor:pointer}
+.seg button.on.S{border-color:var(--std);background:var(--std);color:#fff}
+.seg button.on.G{border-color:var(--gro);background:var(--gro);color:#fff}
+.plus{background:var(--acc)!important;color:#fff!important;font-size:30px!important}
+.plus.m{background:var(--neg)!important}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 14px}
+.big{font-size:17px;color:#fff;min-height:58px}
+.big.S{background:var(--std)}.big.G{background:var(--gro)}.big.m{background:var(--neg)}
+.sec{font:600 13px Inter;color:var(--mut);padding:10px 0 2px;display:flex;justify-content:space-between}
+.fab{position:absolute;right:18px;bottom:18px;width:64px;height:64px;border-radius:50%;border:0;font:600 34px Outfit;color:#fff;background:var(--acc);box-shadow:0 6px 18px #0004;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.fab.m{background:var(--neg)}
+.wrap{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}
+.sheet{border-top:1px solid var(--line);padding:10px 0 0;background:var(--ph)}
+.sheet .lab{margin:6px 12px 8px;width:calc(100% - 24px);font:16px Inter;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--ph);color:var(--ink)}
+.hint{font-size:12px;color:var(--mut);text-align:center;padding:0 12px 4px}
+.pick{position:absolute;inset:0;background:#0006;display:flex;align-items:flex-end}
+.pick div{background:var(--ph);width:100%;padding:12px;border-radius:18px 18px 0 0}
+.pick button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:500 16px Inter;padding:12px;border-bottom:1px solid var(--line);cursor:pointer}
+.state{max-width:400px;margin:14px auto 0;background:var(--ph);border-radius:14px;padding:10px 14px;font-size:13px}
+.state pre{margin:6px 0 0;white-space:pre-wrap;font-size:12px}
+.sw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:#111;color:#fff;border-radius:30px;padding:6px;box-shadow:0 6px 20px #0006;z-index:9;font:600 14px Inter;max-width:calc(100% - 20px)}
+.sw button{width:44px;height:44px;border-radius:50%;border:0;background:#333;color:#fff;font-size:20px;cursor:pointer}
+.sw span{padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<h1>Entry screen, three ways</h1>
+<p class="sub">Prototype for "Mock up the entry screen". Flip layouts with the black bar. Long-press + to subtract once. Tap an entry to label it. Rates are Lehi 7.45% and Grocery 3% (sample data).</p>
+<div class="phone" id="app"></div>
+<div class="state"><b>State</b><pre id="st"></pre></div>
+<div class="sw" aria-label="Prototype switcher"><button id="prev" aria-label="Previous layout">‹</button><span id="vl"></span><button id="next" aria-label="Next layout">›</button></div>
+<script>
+{
+const V=[['a','A · Calculator tape'],['b','B · Two add keys'],['c','C · List first']];
+const AREAS=[['Lehi',7.45],['Unincorporated Utah County',7.35]];
+const GRO=3;
+let s={entries:[{a:4.99,g:'G',l:'',n:false},{a:12.49,g:'S',l:'',n:false}],typed:'',group:'S',minus:false,area:0,editing:-1,picking:false,label:''};
+const app=document.getElementById('app');
+const f=x=>(x<0?'−$':'$')+Math.abs(x).toFixed(2);
+const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function calc(){
+  const r=AREAS[s.area][1];let sub={S:0,G:0},raw={S:0,G:0};
+  for(const e of s.entries){const v=e.n?-e.a:e.a;sub[e.g]+=v;raw[e.g]+=v*(e.g==='S'?r:GRO)/100}
+  const tax=Math.round((raw.S+raw.G)*100+1e-9)/100;
+  return{sub,raw,tax,total:sub.S+sub.G+tax,r};
+}
+function key(k){
+  if(k==='⌫')s.typed=s.typed.slice(0,-1);
+  else if(k==='.'){if(!s.typed.includes('.'))s.typed+=s.typed?'.':'0.'}
+  else{const d=s.typed.split('.')[1];if(!(d&&d.length>=2)&&s.typed.length<8)s.typed+=k}
+  draw();
+}
+function add(g){
+  const a=parseFloat(s.typed);if(!a){draw();return}
+  s.entries.push({a,g:g||s.group,l:s.label.trim(),n:s.minus});s.typed='';s.minus=false;s.label='';draw();
+  const t=app.querySelector('.tape');if(t)t.scrollTop=t.scrollHeight;
+}
+function rows(list){
+  if(!s.entries.length)return'<div class="empty">No entries yet. Type an amount.</div>';
+  return list.map(([e,i])=>`<div class="row"><span class="tag ${e.g}">${e.g==='S'?'Std':'Gro'}</span>${s.editing===i?`<input id="le" value="${esc(e.l)}" placeholder="Label (optional)" data-i="${i}">`:`<span class="lb ${e.l?'has':''}" data-ed="${i}">${e.l?esc(e.l):'Add label'}</span>`}<span class="amt ${e.n?'neg':''}">${f(e.n?-e.a:e.a)}</span><button class="x" data-del="${i}" aria-label="Remove">×</button></div>`).join('');
+}
+const all=()=>s.entries.map((e,i)=>[e,i]);
+function totals(){const c=calc();return`<div class="tot"><span>Standard ${f(c.sub.S)} at ${c.r}%</span><span>${f(c.raw.S)}</span><span>Grocery ${f(c.sub.G)} at ${GRO}%</span><span>${f(c.raw.G)}</span><span>Tax (rounded once)</span><span>${f(c.tax)}</span><span class="g">Total</span><span class="g">${f(c.total)}</span></div>`}
+const bar=()=>`<div class="bar"><b>Receipt</b><button class="area" id="area">${AREAS[s.area][0]} · ${AREAS[s.area][1]}% ▾</button></div>`;
+const pad=extra=>`<div class="keys">${['7','8','9','4','5','6','1','2','3','.','0','⌫'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}${extra||''}</div>`;
+const disp=()=>`<div class="disp ${s.minus?'m':''}"><small>${s.minus?'Subtracting next entry':'Adding'}</small>${s.minus?'−':''}$${s.typed||'0'}</div>`;
+const seg=()=>`<div class="seg"><button class="S ${s.group==='S'?'on':''}" data-g="S">Standard</button><button class="G ${s.group==='G'?'on':''}" data-g="G">Grocery</button></div>`;
+const picker=()=>s.picking?`<div class="pick" id="pk"><div>${AREAS.map(([n,r],i)=>`<button data-a="${i}">${n} · ${r}%</button>`).join('')}</div></div>`:'';
+const VIEWS={
+ a:()=>`${bar()}<div class="wrap"><div class="tape">${rows(all())}</div>${totals()}${disp()}${seg()}<div class="keys" style="grid-template-columns:repeat(4,minmax(0,1fr))">${['7','8','9','⌫','4','5','6','','1','2','3','','.','0','',''].map((k,i)=>i===7?`<button class="plus ${s.minus?'m':''}" data-plus style="grid-row:span 3">${s.minus?'−':'+'}</button>`:(i===11||i===14||i===15)?'':`<button data-k="${k}">${k}</button>`).join('')}</div>${picker()}</div>`,
+ b:()=>{const sec=g=>{const l=all().filter(([e])=>e.g===g);const c=calc();return`<div class="sec"><span>${g==='S'?'Standard':'Grocery'}</span><span>${f(c.sub[g])}</span></div>${l.length?rows(l):''}`};
+   return`${bar()}<div class="wrap"><div class="tape">${s.entries.length?sec('S')+sec('G'):rows([])}</div>${totals()}${disp()}${pad()}<div class="two"><button class="big S ${s.minus?'m':''}" data-addg="S">${s.minus?'−':'+'} Standard</button><button class="big G ${s.minus?'m':''}" data-addg="G">${s.minus?'−':'+'} Grocery</button></div><div class="hint">Long-press either key to subtract once</div>${picker()}</div>`},
+ c:()=>`${bar()}<div class="wrap"><div class="tape">${rows(all())}</div>${totals()}<div class="sheet">${disp()}${seg()}<input class="lab" id="lab" placeholder="Label (optional)" value="${esc(s.label)}">${pad(`<button class="plus ${s.minus?'m':''}" data-plus style="grid-column:span 3">${s.minus?'− Subtract':'+ Add'}</button>`)}</div>${picker()}</div>`
+};
+let cur=V.findIndex(v=>location.hash==='#variant-'+v[0]);if(cur<0)cur=0;
+function draw(){
+  app.innerHTML=VIEWS[V[cur][0]]();document.getElementById('vl').textContent=V[cur][1];
+  const c=calc();document.getElementById('st').textContent=JSON.stringify({layout:V[cur][1],rateArea:AREAS[s.area][0]+' '+c.r+'%',typed:s.typed,nextIsSubtract:s.minus,group:s.group,entries:s.entries.map(e=>(e.n?'-':'+')+e.a.toFixed(2)+' '+(e.g==='S'?'Std':'Gro')+(e.l?' "'+e.l+'"':'')),taxUnrounded:+(c.raw.S+c.raw.G).toFixed(4),tax:c.tax,total:+c.total.toFixed(2)},null,1);
+  const le=document.getElementById('le');if(le){le.focus();le.onblur=()=>{s.entries[+le.dataset.i].l=le.value.trim();s.editing=-1;draw()};le.onkeydown=e=>{if(e.key==='Enter')le.blur()}}
+  const lab=document.getElementById('lab');if(lab)lab.oninput=()=>{s.label=lab.value};
+}
+function go(d){cur=(cur+d+V.length)%V.length;history.replaceState(null,'','#variant-'+V[cur][0]);draw()}
+document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea,[contenteditable]'))return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+addEventListener('hashchange',()=>{const i=V.findIndex(v=>location.hash==='#variant-'+v[0]);if(i>=0&&i!==cur){cur=i;draw()}});
+let timer=null,long=false;
+app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-plus],[data-addg]');if(!b)return;long=false;timer=setTimeout(()=>{long=true;s.minus=!s.minus;draw();if(navigator.vibrate)try{navigator.vibrate(20)}catch(_){}} ,500)});
+const stop=()=>{clearTimeout(timer)};app.addEventListener('pointerup',stop);app.addEventListener('pointercancel',stop);app.addEventListener('pointerleave',stop,true);
+app.addEventListener('contextmenu',e=>{if(e.target.closest('[data-plus],[data-addg]'))e.preventDefault()});
+app.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-ed],#pk');if(!t)return;
+  if(t.dataset.k!==undefined){key(t.dataset.k);return}
+  if(t.hasAttribute('data-plus')){if(long){long=false;return}add();return}
+  if(t.dataset.addg){if(long){long=false;return}add(t.dataset.addg);return}
+  if(t.dataset.g){s.group=t.dataset.g;draw();return}
+  if(t.dataset.del){s.entries.splice(+t.dataset.del,1);draw();return}
+  if(t.dataset.ed){s.editing=+t.dataset.ed;draw();return}
+  if(t.id==='area'){s.picking=true;draw();return}
+  if(t.dataset.a){s.area=+t.dataset.a;s.picking=false;draw();return}
+  if(t.id==='pk'){s.picking=false;draw()}
+});
+draw();
+}
+</script>
+</body>
+</html>
