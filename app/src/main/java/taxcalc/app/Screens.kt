@@ -9,14 +9,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -57,6 +55,10 @@ private val Red = Color(0xFFD23B3B)
 private val StdBlue = Color(0xFF1F7AC4)
 private val GroGreen = Color(0xFF2F9E5B)
 
+private val TaxGroup.short get() = if (this == TaxGroup.STANDARD) "Std" else "Gro"
+private val TaxGroup.title get() = if (this == TaxGroup.STANDARD) "Standard" else "Grocery"
+private val TaxGroup.color get() = if (this == TaxGroup.STANDARD) StdBlue else GroGreen
+
 fun money(cents: Long): String {
     val sign = if (cents < 0) "−" else ""
     val a = kotlin.math.abs(cents)
@@ -95,16 +97,16 @@ private fun TopBar(title: String, onBack: (() -> Unit)? = null, actions: @Compos
 }
 
 @Composable
-private fun RateAreaChip(state: AppState, receipt: Receipt) {
+private fun RateAreaChip(state: AppState, receipt: Receipt, rememberAsLast: Boolean) {
     var picking by remember { mutableStateOf(false) }
     OutlinedButton(onClick = { picking = true }) {
         Text("${receipt.rateAreaName} · ${percent(receipt.standardRate)} ▾")
     }
-    if (picking) RateAreaPicker(state, receipt.id) { picking = false }
+    if (picking) RateAreaPicker(state, receipt.id, rememberAsLast) { picking = false }
 }
 
 @Composable
-private fun RateAreaPicker(state: AppState, receiptId: Long, onDone: () -> Unit) {
+private fun RateAreaPicker(state: AppState, receiptId: Long, rememberAsLast: Boolean, onDone: () -> Unit) {
     var query by remember { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDone,
@@ -122,7 +124,7 @@ private fun RateAreaPicker(state: AppState, receiptId: Long, onDone: () -> Unit)
                     items(state.book.searchAreas(query), key = { it.name }) { area ->
                         Row(
                             Modifier.fillMaxWidth().clickable {
-                                state.change { setRateArea(receiptId, area.name) }
+                                state.change { setRateArea(receiptId, area.name, rememberAsLast) }
                                 onDone()
                             }.padding(vertical = 12.dp),
                         ) {
@@ -143,10 +145,10 @@ private fun RateAreaPicker(state: AppState, receiptId: Long, onDone: () -> Unit)
 @Composable
 private fun GroupTag(group: TaxGroup) {
     Text(
-        if (group == TaxGroup.STANDARD) "Std" else "Gro",
+        group.short,
         color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
         modifier = Modifier.clip(RoundedCornerShape(10.dp))
-            .background(if (group == TaxGroup.STANDARD) StdBlue else GroGreen)
+            .background(group.color)
             .padding(horizontal = 8.dp, vertical = 2.dp),
     )
 }
@@ -221,7 +223,7 @@ fun EntryScreen(state: AppState) {
             TextButton(onClick = { state.screen = Screen.RECEIPTS }) { Text("Receipts") }
             TextButton(onClick = { state.newReceipt() }) { Text("+ New") }
         }
-        Row(Modifier.padding(horizontal = 16.dp)) { RateAreaChip(state, receipt) }
+        Row(Modifier.padding(horizontal = 16.dp)) { RateAreaChip(state, receipt, rememberAsLast = true) }
         LazyColumn(Modifier.weight(1f).padding(horizontal = 16.dp), state = listState) {
             if (receipt.entries.isEmpty()) item {
                 Text("No entries yet. Type an amount.", color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -241,8 +243,7 @@ fun EntryScreen(state: AppState) {
                 fontWeight = FontWeight.SemiBold, color = if (minus) Red else Color.Unspecified)
         }
         Row(Modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            GroupButton("Standard", TaxGroup.STANDARD, StdBlue, state, Modifier.weight(1f))
-            GroupButton("Grocery", TaxGroup.GROCERY, GroGreen, state, Modifier.weight(1f))
+            for (g in TaxGroup.entries) GroupButton(g, state, Modifier.weight(1f))
         }
         Row(Modifier.fillMaxWidth().height(240.dp).padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Column(Modifier.weight(3f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -268,16 +269,16 @@ fun EntryScreen(state: AppState) {
 }
 
 @Composable
-private fun GroupButton(text: String, group: TaxGroup, color: Color, state: AppState, modifier: Modifier) {
+private fun GroupButton(group: TaxGroup, state: AppState, modifier: Modifier) {
     val on = state.group == group
     Button(
         onClick = { state.group = group },
         modifier = modifier.height(44.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = if (on) color else MaterialTheme.colorScheme.surfaceVariant,
+            containerColor = if (on) group.color else MaterialTheme.colorScheme.surfaceVariant,
             contentColor = if (on) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
         ),
-    ) { Text(text) }
+    ) { Text(group.title) }
 }
 
 @Composable
@@ -324,7 +325,7 @@ fun DetailScreen(state: AppState) {
     var confirming by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize()) {
         TopBar(day(receipt.createdAt), onBack = { state.screen = Screen.RECEIPTS })
-        Row(Modifier.padding(horizontal = 16.dp)) { RateAreaChip(state, receipt) }
+        Row(Modifier.padding(horizontal = 16.dp)) { RateAreaChip(state, receipt, rememberAsLast = false) }
         LazyColumn(Modifier.weight(1f).padding(horizontal = 16.dp)) {
             items(receipt.entries, key = { it.id }) { e -> EntryRow(e, onLabel = null, onRemove = null) }
         }
@@ -333,12 +334,11 @@ fun DetailScreen(state: AppState) {
         Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { confirming = true }, modifier = Modifier.weight(1f).height(48.dp)) { Text("Delete", color = Red) }
             Button(
-                onClick = { state.currentId = receipt.id; state.typed = ""; state.screen = Screen.ENTRY },
+                onClick = { state.reopen(receipt.id) },
                 modifier = Modifier.weight(1f).height(48.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Orange),
             ) { Text("Reopen to edit") }
         }
-        Spacer(Modifier.width(0.dp))
     }
     if (confirming) AlertDialog(
         onDismissRequest = { confirming = false },
@@ -348,9 +348,7 @@ fun DetailScreen(state: AppState) {
             TextButton(onClick = {
                 confirming = false
                 state.change { delete(receipt.id) }
-                if (state.currentId == receipt.id) {
-                    state.currentId = (state.book.mostRecentlyEdited() ?: state.book.start()).id
-                }
+                if (state.currentId == receipt.id) state.currentId = state.latestId()
                 state.screen = Screen.RECEIPTS
             }) { Text("Delete", color = Red) }
         },

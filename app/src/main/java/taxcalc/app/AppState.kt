@@ -15,7 +15,7 @@ class AppState(val book: ReceiptBook, val rates: RateTable) {
     var version by mutableIntStateOf(0)
         private set
     var screen by mutableStateOf(Screen.ENTRY)
-    var currentId by mutableStateOf((book.mostRecentlyEdited() ?: book.start()).id)
+    var currentId by mutableStateOf(latestId())
     var detailId by mutableStateOf<Long?>(null)
     var typed by mutableStateOf("")
     var group by mutableStateOf(TaxGroup.STANDARD)
@@ -23,6 +23,17 @@ class AppState(val book: ReceiptBook, val rates: RateTable) {
     fun change(block: ReceiptBook.() -> Unit) {
         book.block()
         version++
+    }
+
+    /** The receipt to show when nothing else is open: the last one edited, or a fresh one. */
+    fun latestId(): Long = (book.mostRecentlyEdited() ?: book.start()).id
+
+    /** Opens a saved receipt on the entry screen. A subtract armed on another receipt is cancelled. */
+    fun reopen(id: Long) {
+        if (book.subtractArmed) change { toggleSubtract() }
+        currentId = id
+        typed = ""
+        screen = Screen.ENTRY
     }
 
     fun newReceipt() {

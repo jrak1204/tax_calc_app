@@ -18,7 +18,7 @@ import taxcalc.core.ReceiptStore
 import taxcalc.core.TaxGroup
 
 @Entity(tableName = "receipts", primaryKeys = ["id"])
-data class ReceiptRow(
+data class ReceiptEntity(
     val id: Long,
     val createdAt: Long,
     val updatedAt: Long,
@@ -28,7 +28,7 @@ data class ReceiptRow(
 )
 
 @Entity(tableName = "entries", primaryKeys = ["receiptId", "id"])
-data class EntryRow(
+data class EntryEntity(
     val receiptId: Long,
     val id: Long,
     val cents: Long,
@@ -38,8 +38,8 @@ data class EntryRow(
 )
 
 data class ReceiptWithEntries(
-    @Embedded val receipt: ReceiptRow,
-    @Relation(parentColumn = "id", entityColumn = "receiptId") val entries: List<EntryRow>,
+    @Embedded val receipt: ReceiptEntity,
+    @Relation(parentColumn = "id", entityColumn = "receiptId") val entries: List<EntryEntity>,
 )
 
 @Dao
@@ -49,10 +49,10 @@ interface ReceiptDao {
     fun loadAll(): List<ReceiptWithEntries>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun upsertReceipt(row: ReceiptRow)
+    fun upsertReceipt(row: ReceiptEntity)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertEntries(rows: List<EntryRow>)
+    fun insertEntries(rows: List<EntryEntity>)
 
     @Query("DELETE FROM entries WHERE receiptId = :receiptId")
     fun deleteEntries(receiptId: Long)
@@ -61,7 +61,7 @@ interface ReceiptDao {
     fun deleteReceipt(id: Long)
 
     @Transaction
-    fun save(receipt: ReceiptRow, entries: List<EntryRow>) {
+    fun save(receipt: ReceiptEntity, entries: List<EntryEntity>) {
         upsertReceipt(receipt)
         deleteEntries(receipt.id)
         insertEntries(entries)
@@ -74,7 +74,7 @@ interface ReceiptDao {
     }
 }
 
-@Database(entities = [ReceiptRow::class, EntryRow::class], version = 1, exportSchema = false)
+@Database(entities = [ReceiptEntity::class, EntryEntity::class], version = 1, exportSchema = false)
 abstract class ReceiptDatabase : RoomDatabase() {
     abstract fun dao(): ReceiptDao
 }
@@ -103,8 +103,8 @@ class RoomReceiptStore(context: Context) : ReceiptStore {
     }
 
     override fun save(receipt: Receipt) = dao.save(
-        ReceiptRow(receipt.id, receipt.createdAt, receipt.updatedAt, receipt.rateAreaName, receipt.standardRate, receipt.groceryRate),
-        receipt.entries.map { EntryRow(receipt.id, it.id, it.cents, it.group.name, it.label, it.subtract) },
+        ReceiptEntity(receipt.id, receipt.createdAt, receipt.updatedAt, receipt.rateAreaName, receipt.standardRate, receipt.groceryRate),
+        receipt.entries.map { EntryEntity(receipt.id, it.id, it.cents, it.group.name, it.label, it.subtract) },
     )
 
     override fun delete(id: Long) = dao.delete(id)

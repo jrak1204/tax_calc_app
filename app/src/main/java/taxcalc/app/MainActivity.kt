@@ -9,12 +9,17 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.foundation.isSystemInDarkTheme
 import taxcalc.core.ReceiptBook
 
+/** One per process, so rotating the phone or switching dark mode keeps the typed amount and screen. */
+private var appState: AppState? = null
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val rates = AssetRateTable(applicationContext)
-        val book = ReceiptBook(RoomReceiptStore(applicationContext), rates) { System.currentTimeMillis() }
-        val state = AppState(book, rates)
+        val state = appState ?: run {
+            val rates = AssetRateTable(applicationContext)
+            val book = ReceiptBook(RoomReceiptStore(applicationContext), rates) { System.currentTimeMillis() }
+            AppState(book, rates)
+        }.also { appState = it }
         setContent {
             MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
                 App(state)
