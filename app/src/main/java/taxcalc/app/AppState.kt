@@ -10,13 +10,22 @@ import taxcalc.core.TaxGroup
 
 enum class Screen { ENTRY, RECEIPTS, DETAIL }
 
+enum class Appearance(val label: String) { SYSTEM("Match phone"), LIGHT("Light"), DARK("Dark") }
+
 /** UI state around the [ReceiptBook]. [version] bumps after every change so Compose redraws. */
-class AppState(val book: ReceiptBook, val rates: RateTable) {
+class AppState(
+    val book: ReceiptBook,
+    val rates: RateTable,
+    initialAppearance: Appearance = Appearance.SYSTEM,
+    private val saveAppearance: (Appearance) -> Unit = {},
+) {
     var version by mutableIntStateOf(0)
         private set
     var screen by mutableStateOf(Screen.ENTRY)
     var currentId by mutableStateOf(latestId())
     var detailId by mutableStateOf<Long?>(null)
+    var appearance by mutableStateOf(initialAppearance)
+        private set
     var typed by mutableStateOf("")
     var group by mutableStateOf(TaxGroup.STANDARD)
 
@@ -40,6 +49,11 @@ class AppState(val book: ReceiptBook, val rates: RateTable) {
         currentId = latestId()
         typed = ""
         screen = Screen.ENTRY
+    }
+
+    fun chooseAppearance(a: Appearance) {
+        appearance = a
+        saveAppearance(a)
     }
 
     fun newReceipt() {

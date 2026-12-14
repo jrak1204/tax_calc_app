@@ -20,6 +20,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -217,6 +219,7 @@ fun EntryScreen(state: AppState) {
     }
     Column(Modifier.fillMaxSize()) {
         TopBar(day(receipt.createdAt)) {
+            AppearanceMenu(state)
             TextButton(onClick = { state.screen = Screen.RECEIPTS }) { Text("Receipts") }
             TextButton(onClick = { state.newReceipt() }) { Text("+ New") }
         }
@@ -254,6 +257,20 @@ fun EntryScreen(state: AppState) {
         }
     }
     labelling?.let { LabelDialog(state, receipt.id, it) { labelling = null } }
+}
+
+@Composable
+private fun AppearanceMenu(state: AppState) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        TextButton(onClick = { open = true }) { Text("◐", fontSize = 20.sp) }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            for (a in Appearance.entries) DropdownMenuItem(
+                text = { Text((if (a == state.appearance) "✓ " else "    ") + a.label) },
+                onClick = { state.chooseAppearance(a); open = false },
+            )
+        }
+    }
 }
 
 @Composable
