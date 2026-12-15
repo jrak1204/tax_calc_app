@@ -17,6 +17,23 @@ android {
         versionName = "1.0"
     }
 
+    // Every build is signed with one fixed key (kept as GitHub secrets), so a new version installs
+    // over the old one and keeps saved receipts. Without the key, Gradle's own debug key is used.
+    val keystore = System.getenv("TAXCALC_KEYSTORE")
+    signingConfigs {
+        if (keystore != null) create("fixed") {
+            storeFile = file(keystore)
+            storePassword = System.getenv("TAXCALC_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("TAXCALC_KEY_ALIAS")
+            keyPassword = System.getenv("TAXCALC_KEY_PASSWORD")
+        }
+    }
+    buildTypes {
+        getByName("debug") {
+            if (keystore != null) signingConfig = signingConfigs.getByName("fixed")
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
